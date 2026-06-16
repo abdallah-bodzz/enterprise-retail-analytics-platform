@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this project in your research or work, please cite it as below."
+type: software
+title: "Enterprise Retail Analytics Platform"
+abstract: >
+  An institutional-grade ERP analytics platform built on AdventureWorks 2022.
+  Implements a three-layer data lakehouse (Bronze/Silver/Gold) using T-SQL,
+  ABC product classification and RFM customer segmentation via Python (scikit-learn),
+  and six Power BI dashboards mapped to executive personas.
+authors:
+  - family-names: "Khames"
+    given-names: "Abdallah A"
+    alias: "abdallah-bodzz"
+    affiliation: "BODZZ"
+version: "1.0.0"
+date-released: "2025-01-01"
+license: MIT
+repository-code: "https://github.com/abdallah-bodzz/enterprise-retail-analytics-platform"
+keywords:
+  - data-engineering
+  - analytics
+  - erp
+  - data-warehouse
+  - star-schema
+  - power-bi
+  - python
+  - sql-server
+  - abc-classification
+  - rfm-segmentation
+  - k-means
+  - lakehouse
+  - adventureworks
+identifiers:
+  - type: url
+    value: "https://github.com/abdallah-bodzz/enterprise-retail-analytics-platform"
+    description: "GitHub Repository"

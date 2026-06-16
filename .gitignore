@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+.env
+*.env
+
+# SQL Server backups (large binary files)
+*.bak
+*.mdf
+*.ldf
+*.ndf
+
+# Power BI (optional — uncomment if .pbix is too large for GitHub)
+# *.pbix
+
+# Data files
+data/raw/
+data/processed/
+data/sample/
+*.csv
+*.xlsx
+*.parquet
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln.docstates
+.vs/
+
+*.tmp
+*.bak~
