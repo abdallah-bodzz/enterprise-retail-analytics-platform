@@ -1,0 +1,74 @@
+digraph RetailAnalyticsPipeline {
+	graph [bgcolor="#f8fafc" fontname=Helvetica nodesep=0.55 pad=0.5 rankdir=LR ranksep=1.1 splines=ortho]
+	node [fontname=Helvetica fontsize=11]
+	edge [color="#64748b" fontname=Helvetica fontsize=9]
+	aw [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#0f172a" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>⬡ AdventureWorks 2022</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">SQL Server 2022 · OLTP</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	erp [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#334155" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>⬡ ERP / POS Systems</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Future integrations</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	subgraph cluster_source {
+		color="#cbd5e1" fillcolor="#f1f5f9" fontcolor="#64748b" fontsize=10 label=Source style="rounded,filled"
+	}
+	stg_sales [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1e3a5f" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>SalesOrderHeader</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Raw sales header</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	stg_detail [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1e3a5f" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>SalesOrderDetail</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Line-item detail</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	stg_prod [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1e3a5f" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>Product</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Product master</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	stg_cust [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1e3a5f" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>Customer</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Customer master</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	stg_addr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1e3a5f" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>Address</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Geography</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	subgraph cluster_staging {
+		color="#bfdbfe" fillcolor="#eff6ff" fontcolor="#1e40af" fontsize=10 label="Staging Schema" style="rounded,filled"
+	}
+	wh_sales [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1a4d2e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>Sales (SCD2)</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Historized with valid dates</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	wh_prod [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1a4d2e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>Product (SCD2)</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Historized with valid dates</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	wh_cust [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1a4d2e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>Customer (SCD2)</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Historized with valid dates</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	subgraph cluster_warehouse {
+		color="#bbf7d0" fillcolor="#f0fdf4" fontcolor="#166534" fontsize=10 label="Warehouse Schema" style="rounded,filled"
+	}
+	fact_sales [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1e3a5f" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>FactSales</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">121k rows · grain: order line</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	fact_purch [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1e3a5f" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>FactPurchases</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">4k rows · grain: PO line</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	dim_date [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1a4d2e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>DimDate</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">5.8k rows · calendar spine</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	dim_cust [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1a4d2e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>DimCustomer</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">19.8k rows</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	dim_prod [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1a4d2e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>DimProduct</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">504 rows</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	dim_supp [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#1a4d2e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>DimSupplier</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">104 rows</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	vw_rfm [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#3b3272" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>vw_CustomerRFM</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">View · RFM scores</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	abc [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#7c2d12" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>ProductABC</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Python output · 504 rows</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	segs [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#7c2d12" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>CustomerSegments</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Python output · k-means</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	subgraph cluster_mart {
+		color="#d8b4fe" fillcolor="#faf5ff" fontcolor="#581c87" fontsize=10 label="Mart Schema (Star)" style="rounded,filled"
+	}
+	pbi [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#7c2d12" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>⬡ Power BI</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">DirectQuery / Import</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	dq_rpt [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#92400e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>DQ Report (HTML)</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Generated by dq_report.py</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	diags [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2" CELLPADDING="8"><TR><TD BGCOLOR="#92400e" STYLE="ROUNDED"><FONT COLOR="white" POINT-SIZE="13"><B>Diagrams (PNG)</B></FONT></TD></TR><TR><TD><FONT COLOR="#475569" POINT-SIZE="9">Generated by diagrams.py</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	subgraph cluster_bi {
+		color="#fed7aa" fillcolor="#fff7ed" fontcolor="#9a3412" fontsize=10 label=Consumers style="rounded,filled"
+	}
+	py_pipeline [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#374151" STYLE="ROUNDED" COLOR="#f59e0b"><TR><TD><FONT COLOR="#f59e0b" POINT-SIZE="9"><B>py</B></FONT><FONT COLOR="white" POINT-SIZE="10"> pipeline.py</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	py_dq [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#374151" STYLE="ROUNDED" COLOR="#f59e0b"><TR><TD><FONT COLOR="#f59e0b" POINT-SIZE="9"><B>py</B></FONT><FONT COLOR="white" POINT-SIZE="10"> dq_report.py</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	py_analytics [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#374151" STYLE="ROUNDED" COLOR="#f59e0b"><TR><TD><FONT COLOR="#f59e0b" POINT-SIZE="9"><B>py</B></FONT><FONT COLOR="white" POINT-SIZE="10"> analytics.py</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	py_diagrams [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#374151" STYLE="ROUNDED" COLOR="#f59e0b"><TR><TD><FONT COLOR="#f59e0b" POINT-SIZE="9"><B>py</B></FONT><FONT COLOR="white" POINT-SIZE="10"> diagrams.py</FONT></TD></TR></TABLE>> margin=0 shape=none]
+	aw -> stg_sales [label="SSIS / BCP"]
+	aw -> stg_prod [label=""]
+	aw -> stg_cust [label=""]
+	stg_sales -> wh_sales [label="ETL · SCD2"]
+	stg_prod -> wh_prod [label=""]
+	stg_cust -> wh_cust [label=""]
+	wh_sales -> fact_sales [label="Star build"]
+	wh_prod -> dim_prod [label=""]
+	wh_cust -> dim_cust [label=""]
+	fact_sales -> dim_date [arrowhead=none color="#94a3b8" style=dashed]
+	fact_sales -> dim_cust [arrowhead=none color="#94a3b8" style=dashed]
+	fact_sales -> dim_prod [arrowhead=none color="#94a3b8" style=dashed]
+	fact_purch -> dim_date [arrowhead=none color="#94a3b8" style=dashed]
+	fact_purch -> dim_supp [arrowhead=none color="#94a3b8" style=dashed]
+	py_pipeline -> py_dq [label=orchestrates]
+	py_pipeline -> py_analytics [label=orchestrates]
+	py_pipeline -> py_diagrams [label=orchestrates]
+	py_dq -> dq_rpt [label=writes]
+	py_analytics -> abc [label=writes]
+	py_analytics -> segs [label=writes]
+	py_diagrams -> diags [label=writes]
+	fact_sales -> py_dq [label=reads color="#94a3b8" style=dotted]
+	vw_rfm -> py_analytics [label=reads color="#94a3b8" style=dotted]
+	dim_prod -> py_analytics [color="#94a3b8" style=dotted]
+	fact_sales -> pbi [color="#d97706" style=dashed]
+	fact_purch -> pbi [color="#d97706" style=dashed]
+	abc -> pbi [color="#d97706" style=dashed]
+	segs -> pbi [color="#d97706" style=dashed]
+}
