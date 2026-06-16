@@ -1,0 +1,15 @@
+# Retail Analytics — Python dependencies
+# Install: pip install -r requirements.txt
+
+# Database
+pyodbc>=5.1.0
+sqlalchemy>=2.0.0          # Required by pandas to_sql — was missing in original
+
+# Data
+pandas>=2.0.0
+numpy>=1.25.0              # 1.24.x has compatibility warnings with pandas 2.x
+
+# ML
+scikit-learn>=1.3.0
+
+# No extra deps needed — HTML report uses Chart.js via CDN
